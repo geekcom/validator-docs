@@ -164,6 +164,16 @@ final class TestValidator extends ValidatorTestCase
 
         $this->assertTrue($correct->passes());
         $this->assertTrue($incorrect->fails());
+
+        // Dígito a mais
+        foreach (range(0, 9) as $digito) {
+            $incorrect = Validator::make(
+                ['errado' => '892 1623 5477 0008' . $digito],
+                ['errado' => 'cns']
+            );
+
+            $this->assertTrue($incorrect->fails());
+        }
     }
 
     /** @test **/
@@ -181,6 +191,16 @@ final class TestValidator extends ValidatorTestCase
 
         $this->assertTrue($correct->passes());
         $this->assertTrue($incorrect->fails());
+
+        // Dígito a mais
+        foreach (range(0, 9) as $digito) {
+            $incorrect = Validator::make(
+                ['errado' => '659447 02 55 9015 1 99679 468 2559590-16' . $digito],
+                ['errado' => 'certidao']
+            );
+
+            $this->assertTrue($incorrect->fails());
+        }
     }
 
     public function inscricoesEstaduais()
